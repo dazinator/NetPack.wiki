@@ -55,3 +55,31 @@ Therefore the word / concept of a pipeline should probably be retired from netpa
 
 Lastly, NetPack will expose the `InMemoryFileProvider` (this is the file provider that just wraps the processed output files),so that this FileProvider can be added to the Environments WebRoot FileProvider. This is what will allow asp.net static files middleware to serve the output files.
 
+
+## API
+
+```
+
+ var contentPipeline = app.UseFileProcessing(processorBuilder =>
+             {
+                 processorBuilder
+                        .AddTypeScriptPipe(
+                            input=>
+                            {
+                               input.Include("wwwroot/*.ts");
+                            },
+                            tsConfig =>
+                            {
+                               tsConfig.Target = TypeScriptPipeOptions.ScriptTarget.Es5;
+                               tsConfig.Module = TypeScriptPipeOptions.ModuleKind.CommonJs;
+                               tsConfig.NoImplicitAny = true;
+                               tsConfig.RemoveComments = false;
+                               tsConfig.SourceMap = true;
+                            })                        
+                     
+             })
+             .ConfigureWebRootProvider(netPackFileProvider => { return new RequestPathFileProvider(netPackFileProvider, "netpackfiles") }); // Sets the IHostingEnvironment.WebRootFileProvider to one that wraps the NetPack FileProvider but prepends file subpaths with "netpackfiles". So the requests for processed files should start with /netpackfiles/
+
+```
+
+
