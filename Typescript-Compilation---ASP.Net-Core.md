@@ -45,7 +45,7 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerF
  
   app.UseFileProcessing(a =>
             {
-                a.WithHostingEnvironmentWebrootProvider()
+                a.WithHostingEnvironmentWebrootProvider() // determines the `IFileProvider` that will be used to resolve input files.
                     // Simple processor, that compiles typescript files.
                     .AddTypeScriptPipe(input =>
                     {
