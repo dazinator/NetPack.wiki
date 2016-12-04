@@ -70,8 +70,10 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerF
 
 ```
 
+In the above example, 
 
+When you change or add a file that matches the glob: `ts/*.ts` --> The typescript processor will compile the file/s to '.js` files which are saved in memory.
 
+This then results in a new bundle file being generated, because files that match the glob "ts/*.js" have changed (i.e the generated files), which triggers the `JsCombine` step - producing a new `bundle.js` file (again in memory).
 
-
-
+The `.ServeOutputAsStaticFiles("netpack")` line means that all the files that have been output to the InMemory directory will be served to the browser under a base request path of `/netpack`. Therefore if browse to the path `/netpack/bundle.js` in your browser then you will see the latest bundle file.
