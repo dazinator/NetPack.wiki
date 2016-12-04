@@ -26,7 +26,7 @@ In your `startup` class:
 
 ```
 
-Now, given you have some typescript files in your project - I have put pine under a "ts" folder:
+Now, given you have some typescript files in your project - I have put mine under a "ts" folder:
 
 ```
 wwwroot
