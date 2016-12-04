@@ -1,0 +1,76 @@
+# Runtime Typescript Compilation - ASP.Net Core
+
+Open your project file, and add the following `TypeScriptEnabled` property underneath the targets import for `DotNet.Web\Microsoft.DotNet.Web.targets`:
+
+```
+
+ <Import Project="$(VSToolsPath)\DotNet.Web\Microsoft.DotNet.Web.targets" Condition="'$(VSToolsPath)' != ''" />
+  <PropertyGroup>
+    <TypeScriptEnabled>false</TypeScriptEnabled>
+  </PropertyGroup>
+
+```
+
+That will prevent VS from compiling `.ts` files as you make changes to them ([discussed here](https://github.com/Microsoft/TypeScript/issues/2294)). 
+This is recommended when using NetPack to handle your typescript compilation at application runtime.
+
+In your `startup` class:
+
+```
+        public void ConfigureServices(IServiceCollection services)
+        {
+            // Add framework services.
+            services.AddMvc();
+            services.AddNetPack();
+        }
+
+```
+
+Now, given you have some typescript files in your project - I have put pine under a "ts" folder:
+
+```
+wwwroot
+  ts
+    Another.ts
+    Greeter.ts
+```
+
+You can then set up the following file processing to compile them, and bundle the resulting js files into a single script.
+
+```
+
+public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
+{
+  app.UseStaticFiles();
+ 
+  app.UseFileProcessing(a =>
+            {
+                a.WithHostingEnvironmentWebrootProvider()
+                    // Simple processor, that compiles typescript files.
+                    .AddTypeScriptPipe(input =>
+                    {
+                        input.Include("ts/*.ts");
+                    }, options =>
+                    {
+                        // configure various typescript compilation options here..
+                        //  options.InlineSourceMap = true;
+                        //  options.Module = ModuleKind.Amd;
+                    })
+                    // Another processor that targets ts/*js files, and combines them into a single bundle file.
+                    .AddJsCombinePipe(input =>
+                    {
+                        input.Include("ts/*.js");
+                    }, () => "bundle.js")
+                    .ServeOutputAsStaticFiles("netpack") // makes all output files servable under the specified base request path.
+                    .Watch(); // Will detect changes to input files, and re-process automatically.
+            });
+
+}
+
+```
+
+
+
+
+
+
