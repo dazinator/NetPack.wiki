@@ -16,7 +16,7 @@ This is recommended when using NetPack to handle your typescript compilation at 
 
 In your `startup` class:
 
-```
+```csharp
         public void ConfigureServices(IServiceCollection services)
         {
             // Add framework services.
@@ -37,7 +37,7 @@ wwwroot
 
 You can then set up the following file processing to compile them, and bundle the resulting js files into a single script.
 
-```
+```csharp
 
 public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerFactory loggerFactory)
 {
@@ -45,7 +45,8 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env, ILoggerF
  
   app.UseFileProcessing(a =>
             {
-                a.WithHostingEnvironmentWebrootProvider() // determines the `IFileProvider` that will be used to resolve input files.
+                // determines the `IFileProvider` that will be used to resolve input files.
+                a.WithHostingEnvironmentWebrootProvider() 
                     // Simple processor, that compiles typescript files.
                     .AddTypeScriptPipe(input =>
                     {
