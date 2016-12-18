@@ -1,6 +1,19 @@
 # Runtime Typescript Compilation - ASP.Net Core
 
-Open your project file, and add the following `TypeScriptEnabled` property underneath the targets import for `DotNet.Web\Microsoft.DotNet.Web.targets`:
+This following is recommended when using NetPack to handle your typescript compilation at application runtime.
+
+Open your project file, and add:
+
+```
+<TypeScriptCompileBlocked>true</TypeScriptCompileBlocked>
+```
+to the first `<PropertyGroup>` element in the `.csproj` file.
+
+Now, when building or saving typescript files in your project (when not using a `tsconfig`) - you will notice that no `.js` files will be produced. This is what you want when relying on `NetPack` to do the compilation at runtime instead.
+
+## If the above doesn't work
+
+Then try also adding the following `TypeScriptEnabled` property underneath the targets import for `DotNet.Web\Microsoft.DotNet.Web.targets`:
 
 ```
 
@@ -11,8 +24,8 @@ Open your project file, and add the following `TypeScriptEnabled` property under
 
 ```
 
-That will prevent VS from compiling `.ts` files as you make changes to them ([discussed here](https://github.com/Microsoft/TypeScript/issues/2294)). 
-This is recommended when using NetPack to handle your typescript compilation at application runtime.
+as ([discussed here](https://github.com/Microsoft/TypeScript/issues/2294)). 
+
 
 In your `startup` class:
 
